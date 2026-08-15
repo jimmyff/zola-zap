@@ -6,7 +6,12 @@
     <time class="s" datetime="{{ page.date }}">{{ page.date | date(format='%d %b %Y')}}</time>
   </header>
   {{ hooks::post_above_content(page=page) }}
-  {{ page.content | safe }}
+  {% if page.extra.truncate_summary is defined %}{% set truncate_summary = page.extra.truncate_summary %}{% elif config.extra.truncate_summary is defined %}{% set truncate_summary = config.extra.truncate_summary %}{% else %}{% set truncate_summary = false %}{% endif %}
+  {% if truncate_summary == true and page.summary %}
+    {{ page.content | trim_start_matches(pat=page.summary) | safe }}
+  {% else %}
+    {{ page.content | safe }}
+  {% endif %}
   {{ hooks::post_below_content(page=page) }}
   {% if page.taxonomies is containing ("tags") %}
   <footer class="s">
