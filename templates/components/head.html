@@ -1,4 +1,4 @@
-{% macro general_meta() %}
+{% component zap.head.general_meta(config) %}
 <meta charset="UTF-8" />
 <meta http-equiv="X-UA-Compatible"
       content="IE=edge">
@@ -7,5 +7,5 @@
 <meta name="description"
       content="{{ config.description }}" />
 <meta name="keywords"
-      content="{{ config.extra.keywords }}" /> 
-{% endmacro general_meta %}
+      content="{{ config.extra?.keywords or '' }}" /> 
+{% endcomponent zap.head.general_meta %}

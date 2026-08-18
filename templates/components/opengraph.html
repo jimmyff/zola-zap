@@ -1,0 +1,35 @@
+{% component zap.social.og_preview(config, current_url = "", page = {}, section = {}, taxonomy = {}, term = {}) %}
+<title>
+  {{<zap.social.og_title config page section taxonomy term />}} // {{ config.title }}{% if config.extra?.title_suffix %} // {{ config.extra.title_suffix }}{% endif -%}</title>
+<meta property="og:site_name" content="{{ config.title }}"/>
+<meta property="og:title" content="{{ config.title }} | {{<zap.social.og_title config page section taxonomy term />}}"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="{{ current_url | safe }}"/>
+<meta property="og:description" content="{{<zap.social.og_description config page section />}}"/>
+{{<zap.hooks.og_image_tags page />}}
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="{{<zap.social.og_title config page section taxonomy term />}}"/>
+<meta name="twitter:description" content="{{<zap.social.og_description config page section />}}"/>
+{% endcomponent zap.social.og_preview %}
+
+{% component zap.social.og_description(config, page = {}, section = {}) %}
+{%- if section -%}
+{%- if section.description -%}{{ section.description }}{%- else -%}{{ config.description }}{%- endif -%}
+{%- elif page -%}
+{%- if page.summary -%}{{ page.summary | striptags | truncate(length=200) }}
+{%- elif page.description -%}{{ page.description }}
+{%- else -%}{{ config.description }}{%- endif -%}
+{%- endif -%}
+{% endcomponent zap.social.og_description %}
+
+{% component zap.social.og_title(config, page = {}, section = {}, taxonomy = {}, term = {}) %}
+{%- if section -%}
+{%- if section.title -%}{{ section.title | striptags }}{%- else -%}{{ config.description }}{%- endif -%}
+{%- elif page -%}
+{%- if page.title -%}{{ page.title | striptags }}{%- else -%}{{ config.description }}{%- endif -%}
+{%- elif taxonomy -%}
+{%- if taxonomy.name -%}{{ taxonomy.name | striptags }}{%- else -%}{{ config.description }}{%- endif -%}
+{%- elif term -%}
+{%- if term.name -%}{{ term.name | striptags }}{%- else -%}{{ config.description }}{%- endif -%}
+{%- endif -%}
+{% endcomponent zap.social.og_title %}
