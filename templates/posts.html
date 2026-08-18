@@ -3,7 +3,9 @@
 {% block content %}
 <h1>{{ section.title }}</h1>
 {{ section.content | safe }}
-{% for year, posts in section.pages | group_by(attribute="year") %}
+{% set posts_by_year = section.pages | group_by(attribute="year") %}
+{% for year in posts_by_year | keys | sort | reverse %}
+{% set posts = posts_by_year[year] %}
 <hr>
 <h2>{{ year }}</h2>
 <ul class="p">
@@ -11,7 +13,7 @@
   <li>
     <time datetime="{{ post.date }}"><span>{{ post.date | date(format='%d') }}</span><span class="s">{{ post.date | date(format='%b') }}</span></time>
     <div><a href="{{ post.permalink | safe }}">{{ post.title }}</a>{% if post.draft %} (Draft){% endif %}
-    {{ hooks::posts_below_title(page=post) }}</div>
+    {{<zap.hooks.posts_below_title page={post} />}}</div>
   </li>
   {% endfor %}
 </ul>

@@ -1,0 +1,16 @@
+{# Extension points. Shadow this file in your own templates/components/hooks.html
+   to inject markup without forking the theme's templates. #}
+
+{% component zap.hooks.post_above_content(page) %}{% endcomponent zap.hooks.post_above_content %}
+{% component zap.hooks.post_below_content(page) %}{% endcomponent zap.hooks.post_below_content %}
+{% component zap.hooks.post_below_tags(page) %}{% endcomponent zap.hooks.post_below_tags %}
+
+{% component zap.hooks.posts_below_title(page) %}
+<span class="description"> {{ page.description }} </span>
+{% endcomponent zap.hooks.posts_below_title %}
+
+{% component zap.hooks.og_image_tags(page = {}) %}
+{%- if page and page.extra?.og_preview_img -%}
+<meta property="og:image" content="{{ get_url(path=page.extra.og_preview_img) | safe }}"/>
+{%- endif -%}
+{% endcomponent zap.hooks.og_image_tags %}

@@ -48,9 +48,23 @@ icons = ["home", "chat", "search", "light", "asleep", "rss"]
 
 Place SVG icons in your `static/icons/` folder. The theme includes icons from [Carbon Design System](https://carbondesignsystem.com/elements/icons/library/).
 
-## Using the responsive image shortcode
+## Using the responsive image component
+
+Zola 0.23 replaced shortcodes and macros with Tera 2 components, so the theme
+ships components rather than shortcodes.
+Components are hygienic: `config` and `page` have to be passed explicitly.
 
 ```md
-{{ image(src="yourimage.jpg", alt="This is my image") }}
+{{<zap.image config page src="yourimage.jpg" alt="This is my image" />}}
 ```
+
+Also available: `zap.image_original`, `zap.thumbnail`, `zap.youtube` and `zap.spotify`.
+
+## Overriding theme markup
+
+The extension points live in `templates/components/hooks.html`.
+Shadow that file in your own `templates/components/hooks.html` to redefine
+`zap.hooks.post_above_content`, `zap.hooks.post_below_content`,
+`zap.hooks.post_below_tags`, `zap.hooks.posts_below_title` or
+`zap.hooks.og_image_tags`.
 

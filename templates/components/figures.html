@@ -1,0 +1,34 @@
+{# Content-facing components. Call them from markdown:
+   {{<zap.image src="1.png" alt="Example image" config page />}} #}
+
+{% component zap.image(config, page, src, alt, path = "", class = "") %}
+{%- set image_path = path if path else page.colocated_path -%}
+{{<zap.images.responsive_image config path={image_path} src alt default_size={config.extra.images_default_size} sizes={config.extra.images_sizes} class />}}
+{% endcomponent zap.image %}
+
+{% component zap.image_original(config, page, src, alt, class = "") %}
+{{<zap.images.image path={page.path} src alt class />}}
+{% endcomponent zap.image_original %}
+
+{#
+    Original author: crepererum https://github.com/getzola/even/pull/48/files
+    Adapted to Zap template by jimmyff
+#}
+{% component zap.thumbnail(config, page, src, alt) %}
+{% if config.extra?.image_resizing_disabled %}
+<img alt="{{ alt }}" src="{{ src | safe }}" />
+{% else %}
+{% set abspath = "./" ~ page.path ~ src %}
+{% set meta = get_image_metadata(path=abspath) %}
+{% set width = meta.width %}
+{% set srcset_list = [] %}
+{% for s in config.extra.thumbnail_sizes %}
+{% if width >= s %}
+{% set resized = resize_image(format=config.extra.image_format, path=abspath, width=s, height=s, op="fill", quality=config.extra.thumbnail_quality) %}
+{% set_global srcset_list = [...srcset_list, resized.url ~ " " ~ s ~ "w"] %}
+{% endif %}
+{% endfor %}
+{% set default_resized = resize_image(format=config.extra.image_format, path=abspath, width=config.extra.images_default_size, height=config.extra.images_default_size, op="fill", quality=config.extra.thumbnail_quality) %}
+<img alt="{{ alt }}" src="{{ default_resized.url | safe }}" srcset="{{ srcset_list | join(sep=", ") | safe }}" />
+{% endif %}
+{% endcomponent zap.thumbnail %}

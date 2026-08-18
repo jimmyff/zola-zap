@@ -5,14 +5,14 @@
     <h1>{{ page.title }}{% if page.draft %} (Draft){% endif %}</h1>
     <time class="s" datetime="{{ page.date }}">{{ page.date | date(format='%d %b %Y')}}</time>
   </header>
-  {{ hooks::post_above_content(page=page) }}
+  {{<zap.hooks.post_above_content page />}}
   {{ page.content | safe }}
-  {{ hooks::post_below_content(page=page) }}
-  {% if page.taxonomies is containing ("tags") %}
+  {{<zap.hooks.post_below_content page />}}
+  {% if page.taxonomies is containing(pat="tags") %}
   <footer class="s">
     Tags: {% for tag in page.taxonomies["tags"] %}<a href='{{ config.base_url | safe }}/tags/{{ tag | slugify }}'>{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
   </footer>
   {% endif %}
-  {{ hooks::post_below_tags(page=page) }}
+  {{<zap.hooks.post_below_tags page />}}
 </article>
 {% endblock content %}
