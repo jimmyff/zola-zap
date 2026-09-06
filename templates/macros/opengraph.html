@@ -12,12 +12,24 @@
 <meta name="twitter:description" content="{{ social::og_description() }}"/>
 {% endmacro og_preview %}
 
-{% macro og_description() %} {%- if section -%} {%- if
-section.description -%} {{ section.description }} {%- else -%} {{
-config.description }} {%- endif -%} {%- elif page -%} {%- if page.summary |
-string -%} {{ page.summary | striptags | truncate(length=200) }} {%- elif
-page.description -%} {{ page.description }} {%- else -%} {{ config.description
-}} {%- endif -%} {%- endif -%}
+{% macro og_description() %}
+{%- if page -%}
+  {%- if page.description -%}
+    {{ page.description }}
+  {%- elif page.summary | string -%}
+    {{ page.summary | striptags | truncate(length=200) }}
+  {%- elif page.content -%}
+    {{ page.content | striptags | truncate(length=200) }}
+  {%- else -%}
+    {{ config.description }}
+  {%- endif -%}
+{%- elif section -%}
+  {%- if section.description -%}
+    {{ section.description }}
+  {%- else -%}
+    {{ config.description }}
+  {%- endif -%}
+{%- endif -%}
 {% endmacro og_description %}
 
 
