@@ -1,0 +1,34 @@
+{% set loading = loading | default(value="lazy") %}
+{% set preload = preload | default(value="") %}
+{% set autoplay = autoplay | default(value=false) %}
+{% set muted = muted | default(value=true) %}
+{% set loop = loop | default(value=false) %}
+{% set controls = controls | default(value=true) %}
+{% set src_list = src | split(pat=",") %}
+{% if types is defined %}
+{% set type_list = types | split(pat=",") %}
+{% endif %}
+<div class="vid">
+<video{% if loading == "lazy" %} loading="lazy"{% endif %}{% if preload %} preload="{{ preload }}"{% elif loading == "lazy" %} preload="none"{% else %} preload="metadata"{% endif %}{% if autoplay %} autoplay{% endif %}{% if muted %} muted{% endif %}{% if loop %} loop{% endif %}{% if controls %} controls{% endif %} playsinline>
+  {% for s in src_list -%}
+  {% set s = s | trim -%}
+  {% if type_list is defined and type_list[loop.index0] is defined -%}
+  {% set mime = type_list[loop.index0] | trim -%}
+  {% elif s is ending_with(".webm") -%}
+  {% set mime = "video/webm" -%}
+  {% elif s is ending_with(".mp4") -%}
+  {% set mime = "video/mp4" -%}
+  {% elif s is ending_with(".ogg") or s is ending_with(".ogv") -%}
+  {% set mime = "video/ogg" -%}
+  {% elif s is ending_with(".mov") -%}
+  {% set mime = "video/quicktime" -%}
+  {% elif s is ending_with(".avi") -%}
+  {% set mime = "video/x-msvideo" -%}
+  {% else -%}
+  {% set mime = "video/mp4" -%}
+  {% endif -%}
+  <source src="{{ s }}" type="{{ mime | safe }}">
+  {% endfor -%}
+  <p>Your browser does not support embedded video. You can download the video <a href="{{ src_list[0] | trim }}">here</a>.</p>
+</video>
+</div>
