@@ -10,7 +10,7 @@
   {{ hooks::post_below_content(page=page) }}
   {% if page.taxonomies is containing ("tags") %}
   <footer class="s">
-    Tags: {% for tag in page.taxonomies["tags"] %}<a href='{{ config.base_url | safe }}/tags/{{ tag | slugify }}'>{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+    Tags: {% for tag in page.taxonomies["tags"] %}<a href='{{ get_taxonomy_url(kind="tags", name=tag) }}'>{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
   </footer>
   {% endif %}
   {{ hooks::post_below_tags(page=page) }}
