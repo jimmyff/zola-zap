@@ -2,9 +2,13 @@
 {% block content -%}
 <h1>{{ section.title }}</h1>
 {{ section.content | safe }}
+<div id="gal">
+<script>(function(){var g=document.getElementById('gal');if(localStorage.gallery=='posts')g.className='gpv';window.gv=function(p){g.className=p?'gpv':'';localStorage.gallery=p?'posts':'images';document.querySelectorAll('.gv a').forEach(function(a,i){a.className=(i==1)==p?'on':''})}})()</script>
+<div class="gv s" hidden>Change to the <a href="#" onclick="gv(false);return false">gallery</a> <a href="#" onclick="gv(true);return false">per post</a> view.</div>
+<script>(function(){var v=document.querySelector('.gv');v.hidden=false;gv(document.getElementById('gal').className=='gpv')})()</script>
 {% for year, posts in section.pages | group_by(attribute="year") -%}
 <h2>{{ year }}</h2>
-<div class="g">
+<div class="g gi">
 {% for post in posts -%}
 {% if post.extra.images -%}
 {% for image in post.extra.images -%}
@@ -13,5 +17,18 @@
 {% endif -%}
 {% endfor -%}
 </div>
+{% for post in posts -%}
+{% if post.extra.images -%}
+<section class="gp">
+<h3><a href="{{ post.permalink | safe }}">{{ post.title }}</a> <time class="s" datetime="{{ post.date }}">{{ post.date | date(format='%d %b') }}</time></h3>
+<div class="g">
+{% for image in post.extra.images -%}
+<a href="{{ post.permalink | safe }}" title="{{ post.title }} - {{ post.date }}">{{ images::responsive_thumbnail(path=post.colocated_path, src=image, default_size=128, sizes=[128,256], alt=post.title ~ " - " ~ post.date ) -}}</a>
 {% endfor -%}
+</div>
+</section>
+{% endif -%}
+{% endfor -%}
+{% endfor -%}
+</div>
 {% endblock content -%}

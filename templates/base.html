@@ -64,6 +64,7 @@ nav{display:flex;gap:.5rem;margin:1.5rem 0}nav a{flex:1;display:flex;flex-direct
 @media(max-width:30em){html{font-size:.9rem}header .desc{display:none}{% if nav_count >= 6 %}nav{flex-wrap:wrap;row-gap:1.5rem}nav a{flex-basis:{{basis}}%}{% endif %}}
 .footnote-definition{font-size:.85rem;margin:0 0 .5em;display:flex;gap:.5em}.footnote-definition-label{min-width:1.5em}.footnote-definition p{margin:0}.footnote-reference{margin:0 .15em}
 .footnotes{font-size:.85rem}.footnotes-list{list-style:none;padding:0;margin:0}.footnotes-list li{position:relative;padding-left:1.75em;margin:0 0 .5em}.footnotes-list li::before{content:counter(list-item);position:absolute;left:0;top:-.15em;font-size:.75em}.footnotes-list p{margin:0}
+.gv{margin:0 0 1.5em}.gv a{cursor:pointer}.gv a.on{display:none}.gp h3{margin:0 0 .5em}.gp time{font-weight:normal}.gp .g{margin-bottom:1.5em}.gpv .gi,#gal:not(.gpv) .gp{display:none}
 html.lt{background:{{ lt_bg }};--tc:{{ lt_bg }};color:{{ lt_text }}}
 html.lt a{color:{{ accent_hex }}}
 html.lt a:visited{color:{{ accent_hex }}}
