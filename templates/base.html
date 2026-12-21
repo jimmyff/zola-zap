@@ -64,13 +64,19 @@ nav{display:flex;gap:.5rem;margin:1.5rem 0}nav a{flex:1;display:flex;flex-direct
 @media(max-width:30em){html{font-size:.9rem}header .desc{display:none}{% if nav_count >= 6 %}nav{flex-wrap:wrap;row-gap:1.5rem}nav a{flex-basis:{{basis}}%}{% endif %}}
 .footnote-definition{font-size:.85rem;margin:0 0 .5em;display:flex;gap:.5em}.footnote-definition-label{min-width:1.5em}.footnote-definition p{margin:0}.footnote-reference{margin:0 .15em}
 .footnotes{font-size:.85rem}.footnotes-list{list-style:none;padding:0;margin:0}.footnotes-list li{position:relative;padding-left:1.75em;margin:0 0 .5em}.footnotes-list li::before{content:counter(list-item);position:absolute;left:0;top:-.15em;font-size:.75em}.footnotes-list p{margin:0}
+.ph{position:relative;display:block;margin-bottom:1.5rem}.ph>img{display:block;width:100%}
+.xi,.xc{font:inherit;cursor:pointer;border:0;padding:0;line-height:1;background:#000a;color:#fff}
+.xi{position:absolute;top:.5rem;right:.5rem;width:1.5rem;height:1.5rem;border-radius:.3rem;font:bold .85rem/1 Georgia,serif;opacity:0;transition:opacity .15s}
+.ph:hover .xi,.xi:focus-visible,.xi[aria-expanded=true]{opacity:1}@media(hover:none){.xi{opacity:1}}
+.xb{position:absolute;top:.5rem;right:2.5rem;max-width:calc(100% - 3.5rem);display:flex;flex-direction:column;padding:.5rem 2rem .5rem .75rem;border-radius:.3rem;background:#000c;color:#fff;font-size:.8rem;line-height:1.4}.xb[hidden]{display:none}
+.xc{position:absolute;top:.35rem;right:.4rem;width:1.25rem;height:1.25rem;background:none;font-size:1.1rem}
 .gv{margin:0 0 1.5em}.gv a{cursor:pointer}.gv a.on{display:none}.gp h3{margin:0 0 .5em}.gp time{font-weight:normal}.gp .g{margin-bottom:1.5em}.gpv .gi,#gal:not(.gpv) .gp{display:none}
 html.lt{background:{{ lt_bg }};--tc:{{ lt_bg }};color:{{ lt_text }}}
 html.lt a{color:{{ accent_hex }}}
 html.lt a:visited{color:{{ accent_hex }}}
 html.lt a.active,html.lt a:active,html.lt a:hover{color:{{ accent_hex }}}
 html.lt p,html.lt ul,html.lt ol,html.lt .desc{color:{{ lt_text_secondary }}}
-html.lt blockquote,html.lt pre,html.lt code,html.lt article>img,html.lt article>p>img,html.lt .g img{background:{{ lt_code_bg }}!important}
+html.lt blockquote,html.lt pre,html.lt code,html.lt article>img,html.lt article>p>img,html.lt .ph>img,html.lt .g img{background:{{ lt_code_bg }}!important}
 html.lt ::selection{background:{{ accent_hex }};color:#fff}html.lt .giallo{color-scheme:light!important}
 html.dk{background:{{ dk_bg }};--tc:{{ dk_bg }};color:{{ dk_text }}}
 html.dk a{color:{{ accent_hex }}}
@@ -78,7 +84,7 @@ html.dk a:visited{color:{{ accent_hex }}}
 html.dk a.active,html.dk a:active,html.dk a:hover{color:{{ accent_hex }}}
 html.dk p,html.dk ul,html.dk ol,html.dk .desc{color:{{ dk_text_secondary }}}
 html.dk img[src$=".svg"],html.dk nav svg,html.dk .theme svg,html.dk footer svg{filter:invert(1)}
-html.dk blockquote,html.dk pre,html.dk code,html.dk article>img,html.dk article>p>img,html.dk .g img{background:{{ dk_code_bg }}!important}
+html.dk blockquote,html.dk pre,html.dk code,html.dk article>img,html.dk article>p>img,html.dk .ph>img,html.dk .g img{background:{{ dk_code_bg }}!important}
 html.dk ::selection{background:{{ accent_hex }};color:#000}html.dk .giallo{color-scheme:dark!important}
 a.active,a:active,a:hover{text-decoration-style:wavy}
 .tags a{text-decoration-style:dotted}
@@ -129,6 +135,8 @@ hr{border:0;border-top:1px dashed;clear:both;margin-bottom:1.5rem}
     {% endif -%}
     {# Lightbox #}
     <script>document.querySelectorAll('article img[srcset]').forEach(i=>{if(i.closest('a'))return;i.style.cursor='pointer';i.onclick=()=>{let d=document.createElement('div'),s=i.srcset.split(',').pop().trim().split(' ')[0];d.className='lb';d.innerHTML='<img src="'+s+'">';document.body.style.overflow='hidden';d.onclick=()=>{d.remove();document.body.style.overflow=''};document.body.appendChild(d)}})</script>
+    {# Photo info box toggle #}
+    <script>document.querySelectorAll('.ph').forEach(p=>{let b=p.querySelector('.xi'),x=p.querySelector('.xb'),t=o=>{x.hidden=!o;b.setAttribute('aria-expanded',o)};b.onclick=()=>t(x.hidden);p.querySelector('.xc').onclick=()=>t(false)})</script>
     {% endblock body_end -%}
 </body>
 </html>

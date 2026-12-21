@@ -5,5 +5,22 @@
 {% else %}
 {% set image_path = page.colocated_path %}
 {% endif %}
-
-{{ images::responsive_image(path= image_path, src=src, default_size=config.extra.images_default_size, sizes=config.extra.images_sizes, alt=alt, class=class | default(value="") ) }}
+{%- set img = images::responsive_image(path= image_path, src=src, default_size=config.extra.images_default_size, sizes=config.extra.images_sizes, alt=alt, class=class | default(value="") ) -%}
+{#- Camera info from <post dir>/meta/exif.json, written by the repo's pre-commit hook -#}
+{%- set exif_data = load_data(path=image_path ~ "meta/exif.json", required=false) -%}
+{%- set x = "" -%}
+{%- if exif_data -%}{%- for e in exif_data -%}{%- if e.FileName == src -%}{%- set_global x = e -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- set exposure = [] -%}
+{%- if x -%}
+{%- if x.FocalLength -%}{%- set_global exposure = exposure | concat(with=x.FocalLength | replace(from=" mm", to="mm")) -%}{%- endif -%}
+{%- if x.FNumber -%}{%- set_global exposure = exposure | concat(with="f/" ~ x.FNumber) -%}{%- endif -%}
+{%- if x.ExposureTime -%}{%- set_global exposure = exposure | concat(with=x.ExposureTime ~ "s") -%}{%- endif -%}
+{%- if x.ISO -%}{%- set_global exposure = exposure | concat(with="ISO " ~ x.ISO) -%}{%- endif -%}
+{%- endif -%}
+{#- Only show the info button with a camera model and some exposure data -#}
+{%- if x and x.Model and exposure | length > 0 -%}
+{%- set mk = x.Make | default(value="") | lower -%}{%- set md = x.Model | lower -%}{%- if mk and mk not in md -%}{%- set camera = x.Make ~ " " ~ x.Model -%}{%- else -%}{%- set camera = x.Model -%}{%- endif -%}
+<span class="ph">{{ img | safe }}<button type="button" class="xi" aria-label="Photo info" aria-expanded="false">i</button><span class="xb" hidden><button type="button" class="xc" aria-label="Close photo info">×</button><span>{{ camera }}</span>{% if x.LensModel %}<span>{{ x.LensModel }}</span>{% endif %}<span>{{ exposure | join(sep=" · ") }}</span></span></span>
+{%- else -%}
+{{ img | safe }}
+{%- endif -%}
